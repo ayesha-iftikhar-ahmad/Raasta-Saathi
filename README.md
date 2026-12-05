@@ -15,7 +15,8 @@ Raasta Saathi sends SMS hazard warnings to Pakistani motorway drivers — fog, a
 - `app.py` — the SMS system server (Python standard library only)
 - `index.html` — the clean test page / demo interface
 - `requirements.txt` — empty on purpose: stdlib only, nothing to install
-- `render.yaml` — Render free-tier deployment (reads this file automatically)
+- `render.yaml` — Render deployment file (ABANDONED — Render needs a card even on Free; see `KOYEB_DEPLOY.md`)
+- `Dockerfile` + `KOYEB_DEPLOY.md` — **deploy on Koyeb: free, no card, no premium** (see below)
 - `Procfile` — `web: python3 app.py --host 0.0.0.0 --port $PORT`
 - `tests/` — 6 test suites, **188/188 pass**
 - `TECHNICAL_REPORT.md` — the technical document for the judges
@@ -23,6 +24,16 @@ Raasta Saathi sends SMS hazard warnings to Pakistani motorway drivers — fog, a
 - `CRITIQUE_FINAL.md` — honest judging against the Jugaad 2.0 criteria
 - `DEPLOYMENT_STEPS.md`, `SUBMISSION_CHECKLIST.md`
 - `sms-system-final.zip` — the same project as a zip, for offline use
+
+## Deploy it (free, no card)
+**Use Koyeb, not Render.** Render needs a card on file even on Free.
+Koyeb free tier: 1 service, always-on, no credit card. Full steps in
+`KOYEB_DEPLOY.md`: sign in at app.koyeb.com with GitHub as
+`ayesha-iftikhar-ahmad` → Create App → GitHub repo
+`ayesha-iftikhar-ahmad/Raasta-Saathi` → Builder Dockerfile → Instance
+Free → Port 8000, health check `/health` → env `GATEWAY_MODE=simulated`,
+`SMS_SYSTEM_NUMBER=7246` → Deploy → copy the live
+`https://<app>.koyeb.app` URL and verify `/health`, `/`, `REG M3`.
 
 ## Run it locally
 
