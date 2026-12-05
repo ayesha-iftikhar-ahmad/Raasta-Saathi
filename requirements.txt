@@ -1,0 +1,6 @@
+# Raasta Saathi — Part 1
+# No external dependencies. Python 3 standard library only
+# (http.server + sqlite3). Nothing to install.
+# Flask was intentionally NOT used: it is not installed in this
+# environment and pip is blocked, so the stdlib server is the
+# robust choice for the hackathon demo.
