@@ -26,14 +26,16 @@ Raasta Saathi sends SMS hazard warnings to Pakistani motorway drivers — fog, a
 - `sms-system-final.zip` — the same project as a zip, for offline use
 
 ## Deploy it (free, no card)
-**Use Koyeb, not Render.** Render needs a card on file even on Free.
-Koyeb free tier: 1 service, always-on, no credit card. Full steps in
-`KOYEB_DEPLOY.md`: sign in at app.koyeb.com with GitHub as
-`ayesha-iftikhar-ahmad` → Create App → GitHub repo
-`ayesha-iftikhar-ahmad/Raasta-Saathi` → Builder Dockerfile → Instance
-Free → Port 8000, health check `/health` → env `GATEWAY_MODE=simulated`,
-`SMS_SYSTEM_NUMBER=7246` → Deploy → copy the live
-`https://<app>.koyeb.app` URL and verify `/health`, `/`, `REG M3`.
+**Deployment status, 5 Dec 2026, 12:00 PM PKT:** Render asked for a card, Koyeb has no free tier (paid only), Replit Starter plan ended. PythonAnywhere free Beginner account is being created — live link to follow. Demo video and laptop test page work now.
+
+## Demo video
+https://drive.google.com/drive/folders/1z2MVDljQ5SO4WjMyNyfEKiIUal5fVSVZ?usp=sharing
+
+## Contributors
+- Muneeb — team lead
+- Ayeza Shakeel — [@Ayeza1](https://github.com/Ayeza1)
+- Zainab Sultan — [@Zainabsultan_2005](https://github.com/Zainabsultan_2005)
+- Ayesha Iftikhar — repo owner, [@ayesha-iftikhar-ahmad](https://github.com/ayesha-iftikhar-ahmad)
 
 ## Run it locally
 
