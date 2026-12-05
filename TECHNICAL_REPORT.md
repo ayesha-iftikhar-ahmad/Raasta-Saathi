@@ -3,13 +3,13 @@
 
 **SOFTCOM '27 Hackathon — Jugaad 2.0 track — ACM GIKI Chapter**
 **Team:** [Team name / members — fill in before submission]
-**Repository:** [YOUR-REPO-LINK]
-**Deployed link:** [YOUR-DEPLOYED-LINK]
+**Repository:** https://github.com/ayesha-iftikhar-ahmad/Raasta-Saathi
+**Deployed link:** [YOUR-DEPLOYED-LINK — Render deploy is the one remaining step, see SUBMISSION_CHECKLIST.md §1 row 4]
 **Date:** 5 December 2026
 
 > One line: one SMS warns a whole motorway route. A person on the road texts the system, and every driver registered on that route gets the alert by SMS — no internet, no app, no smartphone needed. We claim earlier notice, not that it stops pile-ups.
 
-**Version note (v3, 2026-12-05, updated 08:00 PKT):** this report describes the SMS system that was built and tested (**188/188 tests pass** — see §9). Earlier versions described an offline PWA app (`index.html`, Demo Drive, prerecorded audio clips, GPS km helper, phone-lock limit). That app version is **superseded and must not be used for submission**. Do not quote its features, its 37 KB size, or its limits as facts about this system. **Honest status:** one real SMS reply was received through the gateway phone on 2026-12-05; automatic real-SMS end-to-end is **not** proven (see §10 and §13); the demo will be the laptop test page, labelled as simulated; the GitHub repo link, the live deployment link, the video, and the team names are still missing.
+**Version note (v3, 2026-12-05, updated 08:26 PKT):** this report describes the SMS system that was built and tested (**188/188 tests pass** — see §9). Earlier versions described an offline PWA app (`index.html`, Demo Drive, prerecorded audio clips, GPS km helper, phone-lock limit). That app version is **superseded and must not be used for submission**. Do not quote its features, its 37 KB size, or its limits as facts about this system. **Honest status:** one real SMS reply was received through the gateway phone on 2026-12-05; automatic real-SMS end-to-end is **not** proven (see §10 and §13); the demo will be the laptop test page, labelled as simulated; the GitHub repo is done (https://github.com/ayesha-iftikhar-ahmad/Raasta-Saathi, all files as individual files at the root, pushed 08:26 PKT); the live deployment link, the video, and the team names are still missing.
 
 ---
 
