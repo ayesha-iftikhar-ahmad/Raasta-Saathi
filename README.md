@@ -32,7 +32,6 @@ Raasta Saathi sends SMS hazard warnings to Pakistani motorway drivers — fog, a
 https://drive.google.com/drive/folders/1z2MVDljQ5SO4WjMyNyfEKiIUal5fVSVZ?usp=sharing
 
 ## Contributors
-- Muneeb — team lead
 - Ayeza Shakeel — [@Ayeza1](https://github.com/Ayeza1)
 - Zainab Sultan — [@Zainabsultan_2005](https://github.com/Zainabsultan_2005)
 - Ayesha Iftikhar — repo owner, [@ayesha-iftikhar-ahmad](https://github.com/ayesha-iftikhar-ahmad)
