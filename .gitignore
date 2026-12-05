@@ -1,0 +1,8 @@
+# Raasta Saathi — do not commit the database or secrets
+sms_system.db
+*.db
+__pycache__/
+*.pyc
+.env
+.venv/
+venv/
