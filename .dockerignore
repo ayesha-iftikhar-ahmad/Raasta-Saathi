@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+sms_system.db
+*.db
+.env
+.git
+sms-system-final.zip
