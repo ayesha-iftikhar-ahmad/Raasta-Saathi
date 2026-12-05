@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raasta Saathi — SMS Test Console</title>
+<style>
+  :root{
+    --bg:#fafaf7; --surface:#ffffff; --surface-soft:#f4f4f0;
+    --ink:#1c1c1a; --muted:#6f6f68; --faint:#9a9a92;
+    --border:#e6e6e0; --border-strong:#d4d4cc;
+    --accent:#0f766e; --accent-soft:#e6f2f1; --accent-ink:#0b5e57;
+    --amber:#92400e; --amber-soft:#fdf3e3; --amber-dot:#d97706;
+    --radius:12px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:15px;line-height:1.55}
+  .wrap{max-width:1024px;margin:0 auto;padding:32px 20px 64px}
+
+  /* ---------- header ---------- */
+  header{margin-bottom:24px}
+  .eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+  h1{font-size:28px;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+  .lede{color:var(--muted);margin:0;max-width:640px}
+  .lede b{color:var(--ink);font-weight:600}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);
+    background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:5px 12px}
+  .pill b{color:var(--ink);font-weight:600}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+  .dot.amber{background:var(--amber-dot)}
+
+  /* ---------- generic card ---------- */
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;margin:0 0 16px}
+  .card h2{font-size:16px;margin:0 0 4px;letter-spacing:-.01em}
+  .card .sub{color:var(--muted);font-size:13.5px;margin:0 0 16px}
+  .card-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:4px}
+  .card-head h2{margin:0}
+  .count{font-size:12px;font-weight:600;color:var(--muted);background:var(--surface-soft);
+    border:1px solid var(--border);border-radius:999px;padding:2px 9px;white-space:nowrap}
+  .empty{color:var(--muted);font-size:14px;margin:8px 0 0}
+  .note{font-size:13px;color:var(--muted);background:var(--surface-soft);
+    border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin:0 0 16px}
+  .note b{color:var(--ink);font-weight:600}
+  .note code, p code, li code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;
+    background:var(--surface-soft);border:1px solid var(--border);border-radius:4px;padding:1px 5px}
+
+  /* ---------- simulator ---------- */
+  .sim{display:grid;grid-template-columns:1fr;gap:0}
+  .sim-head{display:flex;justify-content:space-between;align-items:center;gap:12px;
+    padding-bottom:14px;border-bottom:1px solid var(--border);margin-bottom:16px}
+  .sim-head h2{margin:0}
+  .sim-head .to{font-size:13px;color:var(--muted)}
+  .sim-head .to b{color:var(--ink)}
+  label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
+  label:first-of-type{margin-top:0}
+  input{width:100%;min-height:44px;font:inherit;font-size:15px;padding:9px 12px;
+    border:1px solid var(--border-strong);border-radius:8px;background:#fff;color:var(--ink)}
+  input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .chip-group{font-size:12px;color:var(--faint);margin:14px 0 0;text-transform:uppercase;letter-spacing:.06em}
+  .chip{font:inherit;font-size:13px;padding:5px 11px;border-radius:999px;cursor:pointer;
+    background:var(--surface);color:var(--ink);border:1px solid var(--border-strong)}
+  .chip:hover{border-color:var(--accent);color:var(--accent-ink)}
+  .chip.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  button{font:inherit;font-size:14px;font-weight:600;border-radius:8px;padding:9px 16px;cursor:pointer}
+  .btn-primary{background:var(--accent);border:1px solid var(--accent);color:#fff}
+  .btn-primary:hover{background:var(--accent-ink)}
+  .btn-ghost{background:#fff;border:1px solid var(--border-strong);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--ink)}
+
+  /* thread */
+  .thread{margin-top:18px;border-top:1px solid var(--border);padding-top:16px}
+  .thread-title{font-size:12px;color:var(--faint);text-transform:uppercase;letter-spacing:.06em;margin:0 0 12px}
+  .bubble{max-width:82%;padding:10px 13px;border-radius:14px;margin:0 0 8px;
+    white-space:pre-wrap;word-break:break-word;font-size:14.5px;line-height:1.5}
+  .bubble.sent{margin-left:auto;background:var(--accent-soft);color:var(--accent-ink);
+    border-bottom-right-radius:4px}
+  .bubble.reply{margin-right:auto;background:var(--surface-soft);border:1px solid var(--border);
+    border-bottom-left-radius:4px}
+  .bubble .meta{display:block;font-size:11.5px;color:var(--faint);margin-top:6px}
+  .thread-empty{color:var(--muted);font-size:14px}
+  .sending{color:var(--muted);font-size:14px}
+
+  /* flow strip */
+  .flow-strip{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;
+    padding:12px 14px;background:var(--surface-soft);border:1px solid var(--border);border-radius:8px;font-size:13.5px}
+  .flow-strip .label{color:var(--muted);font-weight:600}
+  .flow-strip pre{margin:0;font:inherit;white-space:pre-wrap;word-break:break-word}
+  .step{color:var(--faint)}
+  .step.on{color:var(--accent-ink);font-weight:600}
+
+  /* ---------- dashboard grid ---------- */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .grid .card{margin:0}
+  .row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--border);font-size:14px}
+  .row:last-child{border-bottom:0}
+  .row .k{color:var(--muted)}
+  .row .v{font-weight:600;text-align:right}
+  .row .v small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+  .badge{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;white-space:nowrap}
+  .badge.yellow{background:var(--amber-soft);color:var(--amber)}
+  .badge.confirmed{background:var(--accent-soft);color:var(--accent-ink)}
+  .badge.plain{background:var(--surface-soft);color:var(--muted);border:1px solid var(--border)}
+  .badge.alert{background:var(--accent-soft);color:var(--accent-ink)}
+  .msg{padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
+  .msg:last-child{border-bottom:0}
+  .msg .to{font-weight:600}
+  .msg small{color:var(--muted);font-size:12.5px}
+  .msg .body{white-space:pre-wrap;word-break:break-word;margin-top:2px}
+  .phone-card{border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin:0 0 10px;font-size:14px}
+  .phone-card:last-child{margin-bottom:0}
+  .phone-card .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+  .phone-card .num{font-weight:600}
+  .phone-card .route{color:var(--muted);font-size:13px}
+  .phone-card .alert-body{white-space:pre-wrap;word-break:break-word;margin-top:8px;font-size:13.5px}
+  .phone-card .none{color:var(--muted);font-size:13px;margin-top:6px}
+  .phone-card.got{border-color:var(--accent)}
+  .subhead{font-size:13px;font-weight:600;margin:18px 0 6px;color:var(--ink)}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:14px}
+  .kv dt{color:var(--muted)}
+  .kv dd{margin:0;font-weight:600;word-break:break-word}
+  .kv dd small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+  details{margin-top:14px;font-size:13px;color:var(--muted)}
+  details summary{cursor:pointer;font-weight:600;color:var(--ink)}
+  details pre{background:#111;color:#d7d7d7;padding:12px;border-radius:8px;overflow:auto;
+    white-space:pre-wrap;word-break:break-word;font-size:12.5px;margin:8px 0 0}
+  .cols{font-size:14px;line-height:1.7}
+  .cols p{margin:0 0 10px}
+  .cols ol,.cols ul{margin:0 0 10px;padding-left:20px}
+  .cols li{margin-bottom:4px}
+  footer{margin-top:28px;color:var(--faint);font-size:13px}
+  footer p{margin:0 0 6px}
+
+  @media (max-width:720px){
+    .wrap{padding:20px 14px 48px}
+    h1{font-size:24px}
+    .grid{grid-template-columns:1fr}
+    .card{padding:16px}
+    .bubble{max-width:92%}
+    .sim-head{flex-direction:column;align-items:flex-start;gap:2px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">SOFTCOM &rsquo;27 &middot; Jugaad 2.0</p>
+    <h1>Raasta Saathi</h1>
+    <p class="lede">SMS hazard warnings for Pakistani motorway drivers. One registration, by SMS.
+      A conductor reports a hazard in numbers; drivers on the same route get an earlier notice.
+      No app, no internet, no account.</p>
+    <div class="pills">
+      <span class="pill"><span class="dot"></span>System number <b id="sysnum">7246</b></span>
+      <span class="pill">Gateway <b id="gwmode">simulated</b></span>
+      <span class="pill" id="healthpill">Checking server&hellip;</span>
+    </div>
+  </header>
+
+  <div class="note"><b>Simulated gateway by default — no real SMS is sent.</b>
+    This page stands in for a phone&rsquo;s SMS app: type a number and a message, it is sent to the
+    gateway (<code>POST /sms/incoming</code>), and the bilingual reply the system would send back
+    appears in the thread below. Registration is stored in SQLite and survives a server restart.
+    One report is yellow (unconfirmed); a second, different sender confirming the same route,
+    type and kilometre turns it red and forwards it to NHMP 130 — logged only, never a real SMS.</div>
+
+  <!-- ============ 1. Simulator ============ -->
+  <section class="card" aria-label="SMS simulator">
+    <div class="sim-head">
+      <h2>Send an SMS</h2>
+      <span class="to">To <b id="toLabel">7246</b> &middot; from the phone below</span>
+    </div>
+
+    <label for="phone">Your phone number</label>
+    <input id="phone" value="03001234567" inputmode="tel" autocomplete="off">
+
+    <label for="body">SMS body</label>
+    <input id="body" value="REG M3" autocomplete="off">
+
+    <p class="chip-group">Register &amp; account</p>
+    <div class="chips">
+      <button type="button" class="chip primary" onclick="quick('REG M3')">REG M3</button>
+      <button type="button" class="chip" onclick="quick('REG M-3')">REG M-3</button>
+      <button type="button" class="chip" onclick="quick('ROUTE M2')">ROUTE M2</button>
+      <button type="button" class="chip" onclick="quick('STOP')">STOP</button>
+      <button type="button" class="chip" onclick="quick('START')">START</button>
+      <button type="button" class="chip" onclick="quick('HELP')">HELP</button>
+      <button type="button" class="chip" onclick="quick('hello')">hello</button>
+      <button type="button" class="chip" onclick="quick('REG M9')">REG M9 (bad route)</button>
+    </div>
+
+    <p class="chip-group">Report a hazard — EMERGENCY flow</p>
+    <div class="chips">
+      <button type="button" class="chip primary" onclick="quick('EMERGENCY')">EMERGENCY</button>
+      <button type="button" class="chip" onclick="quick('2')">2 (location)</button>
+      <button type="button" class="chip" onclick="quick('2')">2 (type)</button>
+      <button type="button" class="chip" onclick="quick('200')">200 (km)</button>
+      <button type="button" class="chip" onclick="quick('CANCEL')">CANCEL</button>
+      <button type="button" class="chip" onclick="quick('CLEAR 200')">CLEAR 200</button>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn-primary" onclick="sendSms()">Send SMS</button>
+      <button type="button" class="btn-ghost" onclick="refresh()">Refresh lists</button>
+      <button type="button" class="btn-ghost" onclick="showFlow()">Show my flow state</button>
+    </div>
+
+    <div class="flow-strip" id="flowstrip">
+      <span class="label">Flow:</span>
+      <span class="step" data-step="idle">Idle</span><span aria-hidden="true">&rarr;</span>
+      <span class="step" data-step="awaiting_location">Location</span><span aria-hidden="true">&rarr;</span>
+      <span class="step" data-step="awaiting_type">Type</span><span aria-hidden="true">&rarr;</span>
+      <span class="step" data-step="awaiting_km">KM</span>
+      <span style="color:var(--faint)">— send EMERGENCY, then a location number, then a type number, then a KM.</span>
+    </div>
+
+    <div class="thread" aria-live="polite">
+      <p class="thread-title">Message thread</p>
+      <div id="thread"><p class="thread-empty">No messages yet. Send REG M3 above to begin.</p></div>
+      <div id="reply" hidden></div>
+    </div>
+  </section>
+
+  <!-- ============ 2. Dashboard ============ -->
+  <div class="grid">
+
+    <section class="card" aria-label="Subscribers">
+      <div class="card-head"><h2>Subscribers</h2><span class="count" id="subcount">0</span></div>
+      <p class="sub">Live from the database. One registration for everyone — a registered person can both send and receive alerts.</p>
+      <div id="subs"><p class="empty">No subscribers yet. Send REG M3 above.</p></div>
+    </section>
+
+    <section class="card" aria-label="Reports">
+      <div class="card-head"><h2>Reports</h2><span class="count" id="repcount">0</span></div>
+      <p class="sub">Hazards, live from the database. Yellow is one report; confirmed is two different senders at the same place.</p>
+      <div id="reports"><p class="empty">No reports yet. Send EMERGENCY and complete the flow.</p></div>
+    </section>
+
+    <section class="card" aria-label="Outbox">
+      <div class="card-head"><h2>Outbox</h2><span class="count" id="outcount">0</span></div>
+      <p class="sub">Every reply the system sent, newest first.</p>
+      <div id="outbox"><p class="empty">No replies sent yet.</p></div>
+    </section>
+
+    <section class="card" aria-label="Phones on route">
+      <div class="card-head"><h2>Phones on route</h2><span class="count" id="phonecount">0</span></div>
+      <p class="sub">Who received the alert? Same-route subscribers light up. Wrong-route, stopped and unregistered phones stay empty — that is the test.</p>
+      <div id="phones"><p class="empty">No subscribers yet. Send REG M3 above, then complete an EMERGENCY flow.</p></div>
+      <p class="subhead">Forwarded to NHMP 130</p>
+      <div id="nhmp"><p class="empty">No NHMP forwards yet — only a confirmed report is forwarded to 130, logged only, no real SMS.</p></div>
+    </section>
+
+    <section class="card" aria-label="Gateway status" style="grid-column:1 / -1">
+      <div class="card-head"><h2>Gateway status</h2><span class="count" id="gwcount">—</span></div>
+      <p class="sub">Real-number mode, and how to test it with a real phone.</p>
+      <dl class="kv" id="gwstatus"><dt>Mode</dt><dd>Loading&hellip;</dd></dl>
+      <details><summary>Raw gateway status (JSON)</summary><pre id="gwraw">Loading&hellip;</pre></details>
+      <div class="cols" style="margin-top:16px">
+        <p><b>Simulated (default):</b> this page stands in for the SMS app. No real SMS is sent.</p>
+        <p><b>Real mode:</b> set <code>GATEWAY_MODE=real</code> and point the server at a gateway Android phone
+          (see <code>REAL_NUMBER_GATEWAY.md</code>). Then the system number is a real Pakistani mobile number —
+          the gateway phone&rsquo;s SIM. You send a real SMS from your phone&rsquo;s normal SMS app to that number,
+          the gateway phone forwards it to this server, and the server sends real SMS alerts back through the
+          gateway phone. Check <code>GET /gateway-status</code>: <code>delivery: 'sent'</code> means the gateway
+          phone accepted it, <code>'failed: &hellip;'</code> means it was NOT sent. The gateway SIM needs SMS
+          balance — every reply / alert costs one normal SMS.</p>
+        <p><b>Real test checklist (2 phones + 1 gateway phone + laptop, all on the same Wi-Fi):</b></p>
+        <ol>
+          <li>Gateway phone: SIM = system number, SMS Gateway app running, webhook set to this server.</li>
+          <li>Phone B: real SMS app &rarr; <code>REG M3</code> to the gateway number &rarr; real bilingual reply arrives.</li>
+          <li>Phone C: real SMS app &rarr; <code>REG M3</code> &rarr; reply arrives.</li>
+          <li>Phone B: <code>EMERGENCY &rarr; 2 &rarr; 2 &rarr; 200</code> in the real SMS app &rarr; Phone C receives a real SMS:
+            <code>EMERGENCY: Accident at 200KM on M-3. M-3 par 200KM par accident hai.</code></li>
+          <li>A phone on M-2 receives nothing. Full steps and troubleshooting are in <code>REAL_NUMBER_GATEWAY.md</code>.</li>
+        </ol>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ============ 3. What to test (collapsed) ============ -->
+  <section class="card" aria-label="What to test">
+    <div class="card-head"><h2>What to test</h2></div>
+    <details open>
+      <summary>Happy paths and edge cases</summary>
+      <div class="cols" style="margin-top:12px">
+        <p><b>Broadcast (try it with 3 phones):</b> Phone A <code>03001234567</code> REG M3, Phone B
+          <code>03007654321</code> REG M3, Phone C <code>03001112222</code> REG M2. Phone A completes
+          <code>EMERGENCY &rarr; 2 &rarr; 2 &rarr; 200</code>. Phones on route must show <b>Alert received</b> on
+          Phone B only — not on A (the sender), not on C (wrong route). Phone B then does the same flow at
+          km 201 &rarr; the report turns confirmed, A and C get a <b>Confirmed</b> alert, and one forward to
+          NHMP 130 appears above. <code>CLEAR 200</code> from A sends a clear broadcast to A and B (and C if on M-3).</p>
+        <p><b>EMERGENCY flow:</b> <code>REG M3</code> &rarr; <code>EMERGENCY</code> &rarr; location <code>2</code> (M-3)
+          &rarr; type <code>2</code> (Accident) &rarr; KM <code>200</code> &rarr; report saved, yellow. A second,
+          different phone doing the same at km 200/201 turns it confirmed. Try <code>9</code> at the location step,
+          <code>999</code> at the km step, and <code>CANCEL</code> mid-flow — all must stay in the same step.
+          <code>CLEAR 200</code> clears hazards near km 200 on your route.</p>
+        <ol>
+          <li><code>REG M3</code> &rarr; registration success, bilingual.</li>
+          <li><code>REG M3</code> again &rarr; &ldquo;already registered&rdquo;.</li>
+          <li><code>ROUTE M2</code> &rarr; route changes to M-2.</li>
+          <li><code>STOP</code> &rarr; unsubscribed; <code>START</code> &rarr; registered again on the old route.</li>
+          <li>Phone <code>12345</code> &rarr; invalid number reply.</li>
+          <li><code>REG M9</code> &rarr; invalid route reply.</li>
+          <li><code>HELP</code> &rarr; bilingual help. <code>hello</code> &rarr; &ldquo;write EMERGENCY&rdquo; reply.</li>
+          <li>Restart the server — subscribers are still there (SQLite).</li>
+        </ol>
+        <p>No warning does <b>not</b> mean the road is clear. One registration for everyone: a registered
+          person can both send and receive alerts. No separate sender / receiver signup.</p>
+      </div>
+    </details>
+  </section>
+
+  <footer>
+    <p>Raasta Saathi — SOFTCOM &rsquo;27, Jugaad 2.0. SMS only. Earlier notice, not a promise that the road is safe.</p>
+    <p>Endpoints: <code>POST /sms/incoming</code> &middot; <code>GET /subscribers</code> &middot; <code>GET /outbox</code> &middot; <code>GET /reports</code> &middot; <code>GET /flow</code> &middot; <code>GET /nhmp-forwards</code> &middot; <code>GET /gateway-status</code> &middot; <code>GET /health</code></p>
+  </footer>
+
+</div>
+
+<script>
+function escapeHtml(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function timeNow(){ return new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}); }
+
+function addBubble(kind, text, meta){
+  const thread = document.getElementById('thread');
+  const empty = thread.querySelector('.thread-empty');
+  if (empty) empty.remove();
+  const div = document.createElement('div');
+  div.className = 'bubble ' + kind;
+  div.textContent = text;
+  if (meta){
+    const m = document.createElement('span');
+    m.className = 'meta';
+    m.textContent = meta;
+    div.appendChild(m);
+  }
+  thread.appendChild(div);
+  div.scrollIntoView({block:'nearest'});
+}
+
+async function sendSms(){
+  const phone = document.getElementById('phone').value;
+  const body = document.getElementById('body').value;
+  addBubble('sent', body, phone + '  ·  ' + timeNow());
+  const thread = document.getElementById('thread');
+  const wait = document.createElement('p');
+  wait.className = 'sending';
+  wait.textContent = 'Sending…';
+  thread.appendChild(wait);
+  try{
+    const r = await fetch('/sms/incoming',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({from:phone,to:'7246',body})});
+    const d = await r.json();
+    wait.remove();
+    // Keep the server reply exactly as returned — bilingual, unedited.
+    addBubble('reply', d.reply || JSON.stringify(d), 'Raasta Saathi  ·  ' + timeNow());
+    document.getElementById('reply').textContent = d.reply || JSON.stringify(d);
+  }catch(e){
+    wait.remove();
+    addBubble('reply', 'Could not reach server. Is app.py running? ' + e.message, 'Error  ·  ' + timeNow());
+  }
+  refresh();
+}
+function quick(t){ document.getElementById('body').value=t; sendSms(); }
+
+function setFlowStep(state){
+  document.querySelectorAll('#flowstrip .step').forEach(el=>{
+    el.classList.toggle('on', el.dataset.step === state);
+  });
+}
+
+async function showFlow(){
+  const phone = document.getElementById('phone').value;
+  try{
+    const d = await (await fetch('/flow?phone='+encodeURIComponent(phone))).json();
+    const f = d.flow || {};
+    const state = f.state || f.status || 'idle';
+    setFlowStep(state);
+    const strip = document.getElementById('flowstrip');
+    // Keep the full flow object visible, in the strip, without a raw dump card.
+    let detail = strip.querySelector('.flow-detail');
+    if (!detail){
+      detail = document.createElement('span');
+      detail.className = 'flow-detail';
+      detail.style.cssText = 'color:var(--muted);font-size:13px';
+      strip.appendChild(detail);
+    }
+    detail.textContent = ' — ' + JSON.stringify(f);
+  }catch(e){
+    setFlowStep('idle');
+  }
+}
+
+function statusBadge(status){
+  const s = String(status || '').toLowerCase();
+  if (s === 'confirmed' || s === 'red') return '<span class="badge confirmed">Confirmed</span>';
+  if (s === 'yellow' || s === 'unconfirmed') return '<span class="badge yellow">Yellow — unconfirmed</span>';
+  if (s === 'active') return '<span class="badge alert">Active</span>';
+  if (s === 'stopped') return '<span class="badge plain">Stopped</span>';
+  return '<span class="badge plain">' + escapeHtml(status) + '</span>';
+}
+
+async function refresh(){
+  try{
+    const h = await (await fetch('/health')).json();
+    document.getElementById('healthpill').innerHTML = '<span class="dot"></span>Server <b>running</b>';
+    if (h.system_number){
+      document.getElementById('sysnum').textContent = h.system_number;
+      document.getElementById('toLabel').textContent = h.system_number;
+    }
+    if (h.mode) document.getElementById('gwmode').textContent = h.mode;
+  }catch(e){
+    document.getElementById('healthpill').textContent = 'Server not reachable';
+  }
+  try{
+    const g = await (await fetch('/gateway-status')).json();
+    const gw = document.getElementById('gwstatus');
+    const rows = [
+      ['Mode', g.mode || g.gateway_mode || '—'],
+      ['System number', g.system_number || '—'],
+      ['Gateway configured', g.gateway_configured ? 'Yes' : 'No'],
+      ['Send URL', g.gateway_send_url || '—'],
+      ['Sent', String(g.sent != null ? g.sent : '—')],
+      ['Failed', String(g.failed != null ? g.failed : '—')],
+      ['Simulated', String(g.simulated != null ? g.simulated : '—')],
+    ];
+    gw.innerHTML = rows.map(([k,v])=>'<dt>'+escapeHtml(k)+'</dt><dd>'+escapeHtml(v)+'</dd>').join('');
+    document.getElementById('gwraw').textContent = JSON.stringify(g, null, 2);
+    document.getElementById('gwcount').textContent = (g.mode || '') + (g.gateway_type ? ' · ' + g.gateway_type : '');
+    if (g.system_number){
+      document.getElementById('sysnum').textContent = g.system_number;
+      document.getElementById('toLabel').textContent = g.system_number;
+    }
+    if (g.mode) document.getElementById('gwmode').textContent = g.mode;
+  }catch(e){
+    document.getElementById('gwstatus').innerHTML = '<dt>Gateway status</dt><dd>Unavailable (old server?).</dd>';
+  }
+  try{
+    const s = await (await fetch('/subscribers')).json();
+    const subs = s.subscribers || [];
+    document.getElementById('subcount').textContent = subs.length;
+    document.getElementById('subs').innerHTML = subs.length
+      ? subs.map(x=>'<div class="row"><span class="k">'+escapeHtml(x.phone_number)+'</span><span class="v">'+escapeHtml(x.route)+' · '+escapeHtml(x.status)+'<small>'+escapeHtml(x.registered_at||'')+'</small></span></div>').join('')
+      : '<p class="empty">No subscribers yet. Send REG M3 above.</p>';
+    try{
+      const r = await (await fetch('/reports')).json();
+      const reps = r.reports || [];
+      document.getElementById('repcount').textContent = reps.length;
+      document.getElementById('reports').innerHTML = reps.length
+        ? reps.map(x=>'<div class="row"><span class="k">'+escapeHtml(x.route)+' · '+escapeHtml(x.km)+' km · '+escapeHtml(x.type)+'<small>By '+escapeHtml(x.sender_phone||'')+' · '+escapeHtml(x.created_at||'')+'</small></span><span class="v">'+statusBadge(x.status)+'<small>'+escapeHtml(String(x.reports_count||1))+' report(s) · broadcast to '+escapeHtml(String(x.broadcast_recipients!=null?x.broadcast_recipients:0))+'</small></span></div>').join('')
+        : '<p class="empty">No reports yet. Send EMERGENCY and complete the flow.</p>';
+    }catch(e){}
+    showFlow();
+    const o = await (await fetch('/outbox')).json();
+    const out = o.outbox || [];
+    document.getElementById('outcount').textContent = out.length;
+    document.getElementById('outbox').innerHTML = out.length
+      ? out.slice(0,20).map(x=>'<div class="msg"><span class="to">To '+escapeHtml(x.to_phone)+'</span> <small>'+escapeHtml(x.created_at||'')+' · '+escapeHtml(x.kind||'')+(x.delivery?' · '+escapeHtml(x.delivery):'')+'</small><div class="body">'+escapeHtml(x.body)+'</div></div>').join('')
+      : '<p class="empty">No replies sent yet.</p>';
+    const alerts = out.filter(x=>['alert','alert_confirmed','alert_clear'].includes(x.kind));
+    document.getElementById('phonecount').textContent = subs.length;
+    document.getElementById('phones').innerHTML = subs.length
+      ? subs.map(x=>{
+          const mine = alerts.filter(a=>a.to_phone===x.phone_number);
+          const latest = mine[0];
+          const got = latest && x.status==='active';
+          return '<div class="phone-card'+(got?' got':'')+'"><div class="top"><span class="num">'+escapeHtml(x.phone_number)+'</span><span class="route">'+escapeHtml(x.route)+' · '+escapeHtml(x.status)+'</span></div>'
+            + (got
+              ? '<div style="margin-top:8px"><span class="badge alert">Alert received</span> <small style="color:var(--muted)">'+escapeHtml(latest.kind)+' · '+escapeHtml(latest.created_at||'')+'</small></div><div class="alert-body">'+escapeHtml(latest.body)+'</div>'
+              : '<div class="none">No alert received' + (x.status!=='active' ? ' — stopped, never receives alerts' : ' — no broadcast to this phone yet') + '</div>')
+            + '</div>';
+        }).join('')
+      : '<p class="empty">No subscribers yet. Send REG M3 above, then complete an EMERGENCY flow.</p>';
+    try{
+      const n = await (await fetch('/nhmp-forwards')).json();
+      const fw = n.nhmp_forwards || [];
+      document.getElementById('nhmp').innerHTML = fw.length
+        ? fw.map(x=>'<div class="msg"><span class="to">To 130</span> <small>'+escapeHtml(x.created_at||'')+'</small><div class="body">'+escapeHtml(x.body)+'</div></div>').join('')
+        : '<p class="empty">No NHMP forwards yet — only a confirmed report is forwarded to 130, logged only, no real SMS.</p>';
+    }catch(e){}
+  }catch(e){ /* server not up yet */ }
+}
+refresh();
+</script>
+</body>
+</html>
