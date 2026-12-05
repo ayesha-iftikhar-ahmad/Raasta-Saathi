@@ -4,7 +4,7 @@
 **SOFTCOM '27 Hackathon — Jugaad 2.0 track — ACM GIKI Chapter**
 **Team:** [Team name / members — fill in before submission]
 **Repository:** https://github.com/ayesha-iftikhar-ahmad/Raasta-Saathi
-**Deployed link:** [YOUR-DEPLOYED-LINK — Render deploy is the one remaining step, see SUBMISSION_CHECKLIST.md §1 row 4]
+**Deployed link:** [YOUR-DEPLOYED-LINK — Koyeb deploy is the one remaining step, see KOYEB_DEPLOY.md and SUBMISSION_CHECKLIST.md §1 row 4. Render is ABANDONED: it needs a card even on Free.]
 **Date:** 5 December 2026
 
 > One line: one SMS warns a whole motorway route. A person on the road texts the system, and every driver registered on that route gets the alert by SMS — no internet, no app, no smartphone needed. We claim earlier notice, not that it stops pile-ups.
@@ -204,15 +204,15 @@ Weights in the theme PDFs were marked as a proposal and may be adjusted by the o
 
 **The question:** "For testing we are using our phones as a system, but in the longer run how will this system even work? When somebody else runs it, our phones will not be the system."
 
-**The answer, in 5 lines:** (1) Your phones are not the system — they are only clients. A user phone sends `REG M3` and receives alerts; it is never the system itself. (2) The system is three things: a system number, a server, and a database. None of those is a team member's personal phone. (3) Anyone can run it by getting a system number, deploying the server, and setting three env vars — `SMS_SYSTEM_NUMBER`, `GATEWAY_MODE`, `SMS_GATEWAY_SEND_URL`. (4) In the long run there is no gateway phone at all — the system number becomes a cloud SMS number or a telecom short code, and the server talks to it over the internet. (5) Handing it over means handing over the system number (or the cloud SMS account), the server (the Render link + the GitHub repo), and the database (or a note that it starts empty). Not a phone.
+**The answer, in 5 lines:** (1) Your phones are not the system — they are only clients. A user phone sends `REG M3` and receives alerts; it is never the system itself. (2) The system is three things: a system number, a server, and a database. None of those is a team member's personal phone. (3) Anyone can run it by getting a system number, deploying the server, and setting three env vars — `SMS_SYSTEM_NUMBER`, `GATEWAY_MODE`, `SMS_GATEWAY_SEND_URL`. (4) In the long run there is no gateway phone at all — the system number becomes a cloud SMS number or a telecom short code, and the server talks to it over the internet. (5) Handing it over means handing over the system number (or the cloud SMS account), the server (the Koyeb link + the GitHub repo), and the database (or a note that it starts empty). Not a phone.
 
 **Three models:**
 
 - **Model A — Hackathon demo (today):** laptop + one Android gateway phone (SIM 03225928278, Simple SMS Gateway for sending, MacroDroid / bogkonstantin for incoming forwarding), SQLite on the laptop. Breaks when the phone sleeps, loses Wi-Fi, or the laptop IP changes. Good for the demo only.
-- **Model B — Pilot (next step):** a dedicated long number owned by the operator (a transport association / fleet company), in a dedicated phone or GSM modem on a charger at the operator's office, plus the Render server. First users: one fleet on M-3, posters with the number and `REG M3` at toll plazas and rest areas. Database moves to Postgres as soon as registrations matter.
+- **Model B — Pilot (next step):** a dedicated long number owned by the operator (a transport association / fleet company), in a dedicated phone or GSM modem on a charger at the operator's office, plus the Koyeb server. First users: one fleet on M-3, posters with the number and `REG M3` at toll plazas and rest areas. Database moves to Postgres as soon as registrations matter.
 - **Model C — Production (long run):** a real short code from PTA, or a virtual number from a cloud SMS provider (e.g. Twilio or a local SMS gateway provider). No gateway phone at all. The provider POSTs incoming SMS to `POST /sms/gateway-incoming` over the internet, and the server POSTs replies/alerts to the provider. The SMS flow, the bilingual texts, the route filtering, the yellow/red trust rule, the 45-minute expiry, and the NHMP forward on red only are **unchanged** — only the delivery changes. The operator is NHMP / NHA or a transport association. They own the short code, the provider account, the server, and the database. The driver pays nothing beyond one SMS to register; the operator pays the short-code rental + SMS volume.
 
-**Handover (10 minutes):** (1) the GitHub repo link, (2) the system number or cloud SMS account, (3) the server (Render link + account, or the run command), (4) the env vars — handed over in person, never in git or on a slide, (5) a note that the database starts empty — the new operator's drivers must send `REG M3` again, and that is correct. Do **not** hand over a team member's personal phone, personal SIM, personal laptop, or a password on a slide.
+**Handover (10 minutes):** (1) the GitHub repo link, (2) the system number or cloud SMS account, (3) the server (Koyeb link + account, or the run command), (4) the env vars — handed over in person, never in git or on a slide, (5) a note that the database starts empty — the new operator's drivers must send `REG M3` again, and that is correct. Do **not** hand over a team member's personal phone, personal SIM, personal laptop, or a password on a slide.
 
 ### 13.2 Security — what is secure, and what is not
 
